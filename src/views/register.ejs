@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg p-4 border-0" style="border-top: 5px solid #11CAA0 !important;">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold" style="color: #11CAA0;">TẠO TÀI KHOẢN</h3>
+                <p class="text-muted">Đăng ký thành viên Habit Tracker</p>
+            </div>
+            
+            <form action="/register" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Tên tài khoản mới</label>
+                    <input type="text" class="form-control" name="username" placeholder="Ví dụ: lamuda..." required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="password" class="form-control" name="password" placeholder="Tối thiểu 6 ký tự..." required>
+                </div>
+                
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-success btn-lg" style="background-color: #11CAA0; border: none;">Đăng ký tài khoản</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-3">
+                <p>Đã có tài khoản? <a href="/login" class="text-decoration-none">Quay lại Đăng nhập</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

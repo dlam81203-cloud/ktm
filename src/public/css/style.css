@@ -1,0 +1,5 @@
+        body { background-color: #f8f9fa; }
+        .card { border-radius: 15px; border: none; }
+        .badge { font-size: 0.9rem; }
+        .navbar { border-radius: 10px; margin-bottom: 30px; }
+        .user-greeting { font-weight: 500; color: #fff; }

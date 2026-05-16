@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow p-4">
+                <h2 class="text-center mb-4">Theo Dõi Thói Quen</h2>
+                
+                <form action="/add" method="POST" class="input-group mb-4">
+                    <input type="text" name="name" class="form-control" placeholder="Nhập thói quen tốt..." required>
+                    <button type="submit" class="btn btn-primary">Thêm mới</button>
+                </form>
+
+                <hr>
+
+                <ul class="list-group">
+                    <% if (habits.length > 0) { %>
+                        <% habits.forEach(habit => { %>
+                            <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                                <div>
+                                    <strong class="fs-5"><%= habit.name %></strong> 
+                                    <span class="badge bg-warning text-dark ms-2"> <%= habit.streak %> ngày</span>
+                                </div>
+                                
+                                <div class="d-flex gap-2">
+                                    <form action="/check/<%= habit._id %>" method="POST">
+                                        <button type="submit" class="btn btn-sm btn-success">Hoàn thành hôm nay</button>
+                                    </form>
+
+                                    <form action="/delete/<%= habit._id %>" method="POST" 
+                                          onsubmit="return confirm('Lâm có chắc muốn xóa thói quen này không?')">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                    </form>
+                                </div>
+                            </li>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="text-center py-4">
+                            <p class="text-muted">Chưa có thói quen nào. Lâm hãy thêm thói quen đầu tiên nhé!</p>
+                        </div>
+                    <% } %>
+                </ul>
+            </div>
+            <p class="text-center text-muted mt-3"><small>Sản phẩm của Hoàng Lâm - IT UDA</small></p>
+        </div>
+    </div>
+
+<%- include('partials/footer') %>

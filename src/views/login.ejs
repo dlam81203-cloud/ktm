@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg p-4">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-primary">ĐĂNG NHẬP</h3>
+                <p class="text-muted">Đồ án môn Lập trình mở rộng - UDA</p>
+            </div>
+            
+            <form action="/login" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Tên đăng nhập</label>
+                    <input type="text" class="form-control" name="username" placeholder="Nhập tài khoản..." required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="password" class="form-control" name="password" placeholder="Nhập mật khẩu..." required>
+                </div>
+                
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">Đăng nhập</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-3">
+                <p class="mb-1">Chưa có tài khoản? <a href="/register" class="text-decoration-none">Đăng ký ngay</a></p>
+                <hr>
+                <small class="text-muted">Sinh viên thực hiện: Hoàng Lâm - IT24C</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
